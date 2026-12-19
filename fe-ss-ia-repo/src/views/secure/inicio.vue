@@ -63,7 +63,7 @@
 
 <script>
 // ¡IMPORTACIÓN CLAVE! Esto asegura que Webpack procese correctamente la imagen.
-import robotImage from '@/assets/fondo2.png'; 
+import robotImage from '@/assets/fondo.jpeg'; 
 
 export default{
   name: 'home_main_with_image_fix',
