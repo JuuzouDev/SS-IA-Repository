@@ -100,7 +100,7 @@ def upload_project():
     #Manejo de archivo PDF
     pdf_file = request.files.get('report')
     #Mensaje de retorno en caso de archivo invalido
-    if not pdf_file or not pdf_file.filename.endswith('.pdf'):
+    if not pdf_file or not pdf_file.filename.lower().endswith('.pdf'):
         return jsonify({"status": "error", "message": "Se requiere un archivo PDF válido"}), 400
     
     #Proceso de Almacenado
@@ -130,6 +130,8 @@ def upload_project():
             "pdf_path": filename, 
             "user": current_user_id  # <--- ID recuperado del JWT
         }
+
+        #print(params)
 
         result =  db.session.execute(query, params).fetchone()
         db.session.commit()

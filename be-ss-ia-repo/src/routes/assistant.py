@@ -57,11 +57,11 @@ def chat_endpoint():
         #Ejecutar SP para obtener "Memoria" del REPO 
         db_result = db.session.execute(text("CALL sp_get_assistant_context()"))
         proyects = db_result.fetchall()
-
+        #print(proyects)
         #Formatear contexto para Gemini
         context = ""
         for p in proyects:
-            context += f"Id: {p.ident} | Proyecto: {p.titulo} | Tecnologías: {p.tipo_ia} | Resumen: {p.resumen}\n"
+            context += f"Id: {p.id} | Proyecto: {p.title} | Tecnologías: {p.ai_type} | Resumen: {p.summary}\n"
 
         #Obtener respuesta de motor GEMINI
         answer = generate_response_assistant(user_msg, context)
